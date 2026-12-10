@@ -1,3 +1,4 @@
+import { observePluginValue } from "@tau/plugins/storage-observer";
 import { useEffect, useState } from "react";
 import { useI18n } from "@tau/plugins";
 import {
@@ -17,19 +18,20 @@ export function ToolPanel({ run }: WhiteboardToolProps) {
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
-    let cancelled = false;
+    const lifetime = new AbortController();
     setError("");
-    void readStyle(api.getService(IPluginStorage)).then(
-      (value) => {
-        if (!cancelled) setStyle(value);
+    const observer = observePluginValue(
+      { signal: lifetime.signal },
+      () => readStyle(api.getService(IPluginStorage)),
+      value => {
+        setStyle(value);
+        setError("");
       },
-      (reason) => {
-        if (!cancelled)
-          setError(reason instanceof Error ? reason.message : String(reason));
-      },
+      { onError: reason => setError(reason instanceof Error ? reason.message : String(reason)) }
     );
     return () => {
-      cancelled = true;
+      lifetime.abort();
+      void observer.dispose();
     };
   }, [api, attempt]);
   return (
@@ -37,10 +39,10 @@ export function ToolPanel({ run }: WhiteboardToolProps) {
       {error ? (
         <div role="alert">
           {error}
-          <Button onClick={() => setAttempt((value) => value + 1)}>{t("panel.retry")}</Button>
+          <Button onClick={() => setAttempt(value => value + 1)}>{t("panel.retry")}</Button>
         </div>
       ) : style ? (
-        <PosePicker {...style} onPick={(pose) => run({ pose })} />
+        <PosePicker {...style} onPick={pose => run({ pose })} />
       ) : (
         <p role="status">{t("panel.loading")}</p>
       )}

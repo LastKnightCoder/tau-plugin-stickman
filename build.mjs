@@ -1,16 +1,8 @@
+import { createRequire } from "node:module";
 import { buildPortablePluginManifest, PORTABLE_SHARED_MODULES } from "@tau/plugins/portable";
 import { build } from "esbuild";
 import AdmZip from "adm-zip";
-import {
-  lstat,
-  mkdir,
-  readdir,
-  readFile,
-  writeFile,
-  mkdtemp,
-  rename,
-  rm,
-} from "node:fs/promises";
+import { lstat, mkdir, readdir, readFile, writeFile, mkdtemp, rename, rm } from "node:fs/promises";
 import path from "node:path";
 import { randomUUID, createHash } from "node:crypto";
 
@@ -44,6 +36,17 @@ async function copyLocalizedReadmes(sourceDir, targetDir) {
   }
 }
 
+const dependencyResolver = createRequire(import.meta.url);
+const bundledSdk = {
+  name: "bundled-sdk-helpers",
+  setup(builder) {
+    builder.onResolve({ filter: /^@tau\/plugins\// }, args => {
+      if (!shared.includes(args.path))
+        return { path: dependencyResolver.resolve(args.path, { paths: [args.resolveDir] }) };
+    });
+  },
+};
+
 const manifest = JSON.parse(await readFile("manifest.json", "utf8"));
 
 const shared = [...PORTABLE_SHARED_MODULES];
@@ -74,6 +77,7 @@ try {
     target: "es2022",
     jsx: "automatic",
     external: shared,
+    plugins: [bundledSdk],
     metafile: true,
     loader: { ".svg": "dataurl" },
     define: {
