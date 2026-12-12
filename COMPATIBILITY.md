@@ -1,6 +1,6 @@
 # 兼容性与开发验证
 
-当前源码依赖 SDK 0.77.0、UI 0.9.0，最低桌面版本为 0.68.0，构建目标仅声明 desktop。SDK 0.77.0属于未发布候选，使用仓库外tarball注入验证；候选锁文件不表示npm已有发行。正式发布前须以实际发行重新完成冻结安装。SDK 与插件发布不会升级用户客户端。
+当前依赖 SDK 0.78.0、UI 0.10.0，仅支持 Tau 桌面端 0.77.0 及以上版本。
 
 ## 数据与历史
 
@@ -14,7 +14,7 @@
 
 依赖白板静态元素、创建工具、属性栏、几何交互与偏好协议；白板作者扩展不属于移动格式 3 支持范围。
 
-跨端能力以[官方 API 支持矩阵](https://github.com/LastKnightCoder/tau-plugin-template/blob/main/docs/api-support.md)为准。未来适配仍使用同一插件 ID 与更高版本，节点 type 和历史数据保持兼容；不生成另一个 Android 专用插件。
+跨端能力以[官方 API 支持矩阵](https://github.com/LastKnightCoder/tau-plugin-template/blob/main/docs/portability.md)为准。未来适配仍使用同一插件 ID 与更高版本，节点 type 和历史数据保持兼容；不生成另一个 Android 专用插件。
 
 ## 验证与发布
 
