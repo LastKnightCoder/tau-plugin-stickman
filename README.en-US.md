@@ -4,7 +4,7 @@ Place stick figures on the Whiteboard to illustrate actions, emotions, work scen
 
 ## Getting Started
 
-1. Install **Stickman** from the Plugin Center, enable it on the **Installed** tab, and click **Restart now** on the banner at the top of the Plugins page.
+1. Install and enable **Stickman** in the Plugin Center. If your phone or tablet shows **Built-in Plugins**, enable **Stickman** there.
 2. Open a Whiteboard, select **Figure** under **Extension Tools**, pick a pose, and click on the canvas to place it.
 3. Select a figure to change its pose, style, color scheme, or horizontal flip from the property bar.
 
@@ -23,4 +23,4 @@ Place stick figures on the Whiteboard to illustrate actions, emotions, work scen
 
 ## Tips
 
-- Restart Tau after enabling, disabling, or updating this plugin—the Plugins page will prompt you with **Restart now**.
+- On desktop, restart Tau when prompted after enabling, disabling, or updating the plugin. On mobile, apply pending changes when prompted.

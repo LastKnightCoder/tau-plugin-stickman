@@ -19,10 +19,9 @@ AI 功能声明、用户模型分配、流式对话、取消与统一用量审�
 | `id`            | `yourname.counter` | 插件唯一标识；使用小写字母、数字、点或连字符；安装后不要随版本变化     |
 | `name`          | `我的计数器`       | 插件管理中显示的名称                                                   |
 | `version`       | `1.0.0`            | 插件版本，格式为 `主版本.次版本.修订号`，也可带 `-beta.1` 等预发布后缀 |
-| `minAppVersion` | `0.59.0`           | 所需最低 Tau 客户端版本，不是 SDK 版本；低于要求时不加载               |
-| `formatVersion` | `3`                | 发行字段由构建器生成                                                 |
-| `apiVersion`    | `1`                | API 协议版本，保留模板值                                               |
-| `platform`      | `portable`          | 发行字段由构建器生成，实际目标为 desktop                                                   |
+| `targets`       | 见 manifest.json   | 分别声明桌面、Android 和 iOS 的最低客户端版本 |
+| `formatVersion` | `4`                | 发行字段由构建器生成 |
+| `apiVersion`    | `1`                | API 协议版本，保留模板值 |
 | `format`        | `cjs`              | 产物格式，保留模板值                                                   |
 | `main`          | `main.js`          | 构建入口，保留模板值                                                   |
 

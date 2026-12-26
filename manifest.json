@@ -16,10 +16,16 @@
       "keywords": ["stickman", "hand-drawn"]
     }
   },
-  "version": "0.1.14",
+  "version": "0.1.15",
   "targets": {
     "desktop": {
       "minAppVersion": "0.77.0"
+    },
+    "android": {
+      "minAppVersion": "0.14.0"
+    },
+    "ios": {
+      "minAppVersion": "0.14.0"
     }
   }
 }
